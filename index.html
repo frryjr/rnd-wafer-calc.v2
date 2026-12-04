@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beranda — Dashboard Kalkulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+
+  <div id="sidebar-container" data-active="home"></div>
+
+  <div class="lg:pl-64">
+    <main class="max-w-4xl mx-auto py-8 px-4 sm:px-6 space-y-6">
+      <header>
+        <h1 class="text-xl font-bold tracking-tight">Dashboard Kalkulator</h1>
+        <p class="text-sm text-slate-500 mt-1">Pilih modul kalkulator yang ingin digunakan dari daftar di bawah atau melalui sidebar.</p>
+      </header>
+
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Menu 1 (Aktif) -->
+        <a href="pages/menu-1.html" class="block bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-600 hover:shadow transition">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Menu 1</span>
+            <span class="text-xs text-emerald-600 font-medium">Aktif</span>
+          </div>
+          <h2 class="font-bold text-slate-900">Kalkulator Wafer HBS</h2>
+          <p class="text-xs text-slate-500 mt-1">Simulasi potong sheet 497 &times; 348 mm dan estimasi dimensi final.</p>
+        </a>
+
+        <!-- Placeholder Menu 2 - 9 -->
+        <div class="bg-white/60 rounded-2xl border border-dashed border-slate-300 p-5">
+          <span class="text-xs font-medium text-slate-400">Menu 2 – 9</span>
+          <h2 class="font-semibold text-slate-500 mt-2">Slot Siap Ditambahkan</h2>
+          <p class="text-xs text-slate-400 mt-1">Duplikat <code>menu-1.html</code> dan <code>calc-menu-1.js</code> saat rumus Excel berikutnya siap.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/sidebar.js"></script>
+</body>
+</html>
