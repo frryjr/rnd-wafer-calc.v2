@@ -3,728 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kalkulator Dimensi Potong Wafer — HBS</title>
-  <!-- Tailwind CSS -->
+  <title>Kalkulator Wafer HBS</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            accent: '#1D4ED8',
-          }
-        }
-      }
-    };
-  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+  </style>
 </head>
-<body class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased min-h-screen">
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen py-6 px-4">
 
-  <!-- Header Tipis & Rapi -->
-  <header class="bg-white border-b border-[#E2E8F0]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+  <main class="max-w-2xl mx-auto space-y-4">
+    <!-- Header Ringkas -->
+    <header class="flex items-center justify-between">
       <div>
-        <h1 class="text-lg font-semibold tracking-tight text-[#0F172A]">
-          Kalkulator Dimensi Wafer
-        </h1>
-        <p class="text-xs text-slate-500">
-          Estimasi Potongan Mesin HBS
-        </p>
+        <h1 class="text-lg font-bold tracking-tight">Kalkulator Wafer HBS</h1>
+        <p class="text-xs text-slate-500 tabular-nums">Sheet 497 &times; 348 mm &middot; Cutter 0,5 mm</p>
       </div>
-      <div class="inline-flex items-center px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs font-medium text-slate-600 tabular-nums self-start sm:self-auto">
-        Sheet 497 &times; 348 mm &middot; Cutter 0,5 mm
-      </div>
-    </div>
-  </header>
+      <button onclick="resetDefault()" class="text-xs font-medium text-slate-500 hover:text-blue-700 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 transition">
+        Reset
+      </button>
+    </header>
 
-  <!-- Main Content: 2-Column Enterprise Layout -->
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-    <div class="flex flex-col lg:flex-row items-start gap-6">
-
-      <!-- KOLOM KIRI: Panel Input (~340px di desktop) -->
-      <aside class="w-full lg:w-[340px] lg:shrink-0 bg-white rounded-xl border border-[#E2E8F0] p-5 space-y-5">
-        <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-          <h2 class="text-sm font-semibold text-[#0F172A]">Parameter Target</h2>
-          <button
-            type="button"
-            id="btnReset"
-            onclick="resetKeOtomatis()"
-            class="text-xs font-medium text-slate-500 hover:text-[#1D4ED8] transition"
-          >
-            Reset
-          </button>
+    <!-- Panel Input -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-4 shadow-sm">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
+          <label for="targetPanjang" class="block text-xs font-medium text-slate-600 mb-1">Target Panjang (mm)</label>
+          <input type="text" inputmode="decimal" id="targetPanjang" value="20,00" autocomplete="off"
+            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
         </div>
-
-        <!-- Input Target Panjang -->
-        <div class="space-y-1.5">
-          <label for="targetPanjang" class="block text-xs font-medium text-slate-700">
-            Target Panjang Akhir (mm)
-          </label>
-          <div class="relative">
-            <input
-              type="text"
-              inputmode="decimal"
-              id="targetPanjang"
-              value="20,00"
-              autocomplete="off"
-              placeholder="20,00"
-              class="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 pr-10 text-sm font-semibold text-[#0F172A] tabular-nums focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 transition"
-            />
-            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-medium">mm</span>
-          </div>
+        <div>
+          <label for="targetLebar" class="block text-xs font-medium text-slate-600 mb-1">Target Lebar (mm)</label>
+          <input type="text" inputmode="decimal" id="targetLebar" value="57,00" autocomplete="off"
+            class="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold tabular-nums focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15" />
         </div>
-
-        <!-- Input Target Lebar -->
-        <div class="space-y-1.5">
-          <label for="targetLebar" class="block text-xs font-medium text-slate-700">
-            Target Lebar Akhir (mm)
-          </label>
-          <div class="relative">
-            <input
-              type="text"
-              inputmode="decimal"
-              id="targetLebar"
-              value="57,00"
-              autocomplete="off"
-              placeholder="57,00"
-              class="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 pr-10 text-sm font-semibold text-[#0F172A] tabular-nums focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 transition"
-            />
-            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 font-medium">mm</span>
-          </div>
-        </div>
-
-        <!-- Dropdown Pembagi Keping Sisi Panjang -->
-        <div class="space-y-1.5">
-          <label for="pembagiPanjang" class="block text-xs font-medium text-slate-700">
-            Pembagi Keping Sisi Panjang
-          </label>
-          <select
-            id="pembagiPanjang"
-            class="w-full rounded-lg border border-[#E2E8F0] bg-white px-3 py-2 text-sm font-medium text-[#0F172A] focus:outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 transition"
-          >
-            <option value="6" selected>Standar (Dibagi 6)</option>
-            <option value="auto">Otomatis (Paling Mendekati)</option>
-            <option value="1">Potong Langsung (Tanpa Pembagi)</option>
-            <option value="2">Manual: Dibagi 2</option>
-            <option value="3">Manual: Dibagi 3</option>
-            <option value="4">Manual: Dibagi 4</option>
-            <option value="5">Manual: Dibagi 5</option>
-            <option value="7">Manual: Dibagi 7</option>
-            <option value="8">Manual: Dibagi 8</option>
-            <option value="9">Manual: Dibagi 9</option>
-            <option value="10">Manual: Dibagi 10</option>
+        <div>
+          <label for="pembagiPanjang" class="block text-xs font-medium text-slate-600 mb-1">Pembagi Panjang</label>
+          <select id="pembagiPanjang"
+            class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15">
+            <option value="6" selected>Standar (&divide;6)</option>
+            <option value="auto">Otomatis</option>
+            <option value="1">Langsung (&divide;1)</option>
+            <option value="2">Manual (&divide;2)</option>
+            <option value="3">Manual (&divide;3)</option>
+            <option value="4">Manual (&divide;4)</option>
+            <option value="5">Manual (&divide;5)</option>
+            <option value="7">Manual (&divide;7)</option>
+            <option value="8">Manual (&divide;8)</option>
+            <option value="9">Manual (&divide;9)</option>
+            <option value="10">Manual (&divide;10)</option>
           </select>
         </div>
-
-        <!-- Pesan Validasi Halus -->
-        <div id="errorBox" class="hidden rounded-lg bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-700 leading-relaxed"></div>
-
-        <!-- Preset Referensi -->
-        <div class="pt-3 border-t border-[#E2E8F0] space-y-2">
-          <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Preset Referensi</p>
-          <div class="flex flex-col gap-1.5">
-            <button
-              type="button"
-              onclick="applyPreset('20,00', '57,00', '6')"
-              class="w-full text-left px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1D4ED8] hover:text-[#1D4ED8] text-xs font-medium text-slate-700 tabular-nums transition"
-            >
-              Default (20,00 &times; 57,00)
-            </button>
-            <button
-              type="button"
-              onclick="applyPreset('20,60', '57,24', '6')"
-              class="w-full text-left px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1D4ED8] hover:text-[#1D4ED8] text-xs font-medium text-slate-700 tabular-nums transition"
-            >
-              Eksis WAFO8 (20,60 &times; 57,24)
-            </button>
-            <button
-              type="button"
-              onclick="applyPreset('23,62', '49,14', 'auto')"
-              class="w-full text-left px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#1D4ED8] hover:text-[#1D4ED8] text-xs font-medium text-slate-700 tabular-nums transition"
-            >
-              Alt 2A (23,62 &times; 49,14)
-            </button>
-          </div>
-        </div>
-
-        <!-- Info Status Override Manual -->
-        <div id="manualStatusBox" class="hidden rounded-lg bg-blue-50 border border-blue-200 px-3 py-2 text-xs text-[#1D4ED8] flex items-center justify-between gap-2">
-          <span>Menggunakan opsi manual.</span>
-          <button type="button" onclick="clearOverrides()" class="font-semibold underline hover:no-underline">Otomatis</button>
-        </div>
-      </aside>
-
-      <!-- KOLOM KANAN: Panel Output -->
-      <div class="w-full flex-1 min-w-0 space-y-5">
-
-        <!-- Strip Ringkasan 3 Metrik Utama -->
-        <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-xl border border-[#E2E8F0] px-4 py-3.5">
-            <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Dimensi Final Estimasi</p>
-            <p id="kpiDimensi" class="text-lg font-semibold text-[#0F172A] tabular-nums mt-1">20,60 &times; 57,42 mm</p>
-          </div>
-          <div class="bg-white rounded-xl border border-[#E2E8F0] px-4 py-3.5">
-            <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Konfigurasi Potong</p>
-            <p id="kpiKonfigurasi" class="text-lg font-semibold text-[#1D4ED8] tabular-nums mt-1">4 potong (&divide;6) &times; 6 potong</p>
-          </div>
-          <div class="bg-white rounded-xl border border-[#E2E8F0] px-4 py-3.5">
-            <p class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Total Hasil per Sheet</p>
-            <p id="kpiTotalPcs" class="text-lg font-semibold text-[#0F172A] tabular-nums mt-1">144 pcs</p>
-          </div>
-        </section>
-
-        <!-- Kartu Hasil Detail 2 Bagian (Sisi Panjang & Sisi Lebar) -->
-        <section class="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#E2E8F0]">
-
-          <!-- Bagian 1: Sisi Panjang -->
-          <div class="p-5 space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-semibold text-[#0F172A]">Sisi Panjang <span class="text-slate-400 font-normal tabular-nums">(Sheet 497,00 mm)</span></h3>
-              <span id="badgeSelisihP" class="text-xs font-medium px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-slate-700 tabular-nums">
-                Selisih +0,60 mm
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] px-3 py-2">
-                <p class="text-[11px] text-slate-500">Jumlah Potong</p>
-                <p id="valNPanjang" class="text-sm font-semibold text-[#0F172A] tabular-nums mt-0.5">4 potong</p>
-              </div>
-              <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] px-3 py-2">
-                <p class="text-[11px] text-slate-500">Dimensi Blok</p>
-                <p id="valBlokPanjang" class="text-sm font-semibold text-[#0F172A] tabular-nums mt-0.5">123,63 mm</p>
-              </div>
-              <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] px-3 py-2">
-                <p class="text-[11px] text-slate-500">Pembagi</p>
-                <p id="valMPanjang" class="text-sm font-semibold text-[#0F172A] tabular-nums mt-0.5">&divide; 6</p>
-              </div>
-              <div class="bg-blue-50/50 rounded-lg border border-blue-200 px-3 py-2">
-                <p class="text-[11px] text-[#1D4ED8]">Dimensi Final</p>
-                <p id="valFinalPanjang" class="text-sm font-semibold text-[#1D4ED8] tabular-nums mt-0.5">20,60 mm</p>
-              </div>
-              <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] px-3 py-2 col-span-2 sm:col-span-1">
-                <p class="text-[11px] text-slate-500">Selisih</p>
-                <p id="valDiffPanjang" class="text-sm font-semibold text-[#0F172A] tabular-nums mt-0.5">+0,60 mm</p>
-              </div>
-            </div>
-
-            <p id="textPanjang" class="text-xs sm:text-sm text-slate-600 leading-relaxed tabular-nums"></p>
-          </div>
-
-          <!-- Bagian 2: Sisi Lebar -->
-          <div class="p-5 space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-semibold text-[#0F172A]">Sisi Lebar <span class="text-slate-400 font-normal tabular-nums">(Sheet 348,00 mm)</span></h3>
-              <span id="badgeSelisihL" class="text-xs font-medium px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-slate-700 tabular-nums">
-                Selisih +0,42 mm
-              </span>
-            </div>
-
-            <div class="grid grid-cols-3 gap-3">
-              <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] px-3 py-2">
-                <p class="text-[11px] text-slate-500">Jumlah Potong</p>
-                <p id="valNLebar" class="text-sm font-semibold text-[#0F172A] tabular-nums mt-0.5">6 potong</p>
-              </div>
-              <div class="bg-blue-50/50 rounded-lg border border-blue-200 px-3 py-2">
-                <p class="text-[11px] text-[#1D4ED8]">Dimensi Final</p>
-                <p id="valFinalLebar" class="text-sm font-semibold text-[#1D4ED8] tabular-nums mt-0.5">57,42 mm</p>
-              </div>
-              <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] px-3 py-2">
-                <p class="text-[11px] text-slate-500">Selisih</p>
-                <p id="valDiffLebar" class="text-sm font-semibold text-[#0F172A] tabular-nums mt-0.5">+0,42 mm</p>
-              </div>
-            </div>
-
-            <p id="textLebar" class="text-xs sm:text-sm text-slate-600 leading-relaxed tabular-nums"></p>
-          </div>
-        </section>
-
-        <!-- Kartu Sekunder dengan Tab Minimalis -->
-        <section class="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
-          <!-- Tab Header -->
-          <div class="flex items-center border-b border-[#E2E8F0] px-5 gap-6">
-            <button
-              type="button"
-              id="tabBtnSkema"
-              onclick="switchTab('skema')"
-              class="py-3 text-xs sm:text-sm font-semibold border-b-2 border-[#1D4ED8] text-[#1D4ED8] transition"
-            >
-              Skema Potong (497 &times; 348 mm)
-            </button>
-            <button
-              type="button"
-              id="tabBtnAlternatif"
-              onclick="switchTab('alternatif')"
-              class="py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0F172A] transition"
-            >
-              Alternatif Terdekat
-            </button>
-          </div>
-
-          <!-- Tab 1: Skema Potong (Blueprint SVG) -->
-          <div id="tabPanelSkema" class="p-5">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-slate-500">
-              <span>Proporsi teknis 1:1 terhadap dimensi sheet 497 &times; 348 mm.</span>
-              <div class="flex items-center gap-4">
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="inline-block w-4 h-0.5 bg-[#0F172A]"></span> Potong Utama
-                </span>
-                <span class="inline-flex items-center gap-1.5">
-                  <span class="inline-block w-4 border-t border-dashed border-[#1D4ED8]"></span> Pembagi Keping
-                </span>
-              </div>
-            </div>
-            <div class="bg-[#F8FAFC] rounded-lg border border-[#E2E8F0] p-3 sm:p-4 flex justify-center">
-              <svg id="sheetSvg" viewBox="0 0 580 416" class="w-full max-w-xl h-auto" role="img" aria-label="Skema teknis potongan wafer 497 x 348 mm"></svg>
-            </div>
-          </div>
-
-          <!-- Tab 2: Alternatif Terdekat -->
-          <div id="tabPanelAlternatif" class="hidden p-5 space-y-6">
-            <!-- Top 5 Sisi Panjang -->
-            <div>
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
-                Top 5 Alternatif — Sisi Panjang (497,00 mm)
-              </h4>
-              <div class="overflow-x-auto rounded-lg border border-[#E2E8F0]">
-                <table class="w-full text-xs text-left">
-                  <thead class="bg-[#F8FAFC] text-slate-500 font-medium border-b border-[#E2E8F0]">
-                    <tr>
-                      <th class="px-3 py-2">Jumlah Potong</th>
-                      <th class="px-3 py-2">Pembagi</th>
-                      <th class="px-3 py-2 text-right">Dimensi Blok</th>
-                      <th class="px-3 py-2 text-right">Dimensi Final</th>
-                      <th class="px-3 py-2 text-right">Selisih</th>
-                      <th class="px-3 py-2 text-right">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tableAltPanjang" class="divide-y divide-[#E2E8F0] bg-white tabular-nums"></tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Top 5 Sisi Lebar -->
-            <div>
-              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
-                Top 5 Alternatif — Sisi Lebar (348,00 mm)
-              </h4>
-              <div class="overflow-x-auto rounded-lg border border-[#E2E8F0]">
-                <table class="w-full text-xs text-left">
-                  <thead class="bg-[#F8FAFC] text-slate-500 font-medium border-b border-[#E2E8F0]">
-                    <tr>
-                      <th class="px-3 py-2">Jumlah Potong</th>
-                      <th class="px-3 py-2">Pembagi</th>
-                      <th class="px-3 py-2 text-right">Dimensi Blok</th>
-                      <th class="px-3 py-2 text-right">Dimensi Final</th>
-                      <th class="px-3 py-2 text-right">Selisih</th>
-                      <th class="px-3 py-2 text-right">Aksi</th>
-                    </tr>
-                  </thead>
-                  <tbody id="tableAltLebar" class="divide-y divide-[#E2E8F0] bg-white tabular-nums"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
       </div>
-    </div>
+
+      <!-- Preset Pill -->
+      <div class="flex flex-wrap items-center gap-1.5 pt-1">
+        <span class="text-[11px] text-slate-400 mr-1">Preset:</span>
+        <button onclick="applyPreset('20,00','57,00','6')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-600 transition">Default</button>
+        <button onclick="applyPreset('20,60','57,24','6')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-600 transition">WAFO8</button>
+        <button onclick="applyPreset('23,62','49,14','auto')" class="px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-xs font-medium text-slate-600 transition">Alt 2A</button>
+      </div>
+
+      <div id="errorBox" class="hidden rounded-lg bg-red-50 text-red-700 px-3 py-2 text-xs"></div>
+      <div id="manualBox" class="hidden rounded-lg bg-blue-50 text-blue-700 px-3 py-2 text-xs flex justify-between items-center">
+        <span>Mode pilihan manual aktif.</span>
+        <button onclick="clearOverrides()" class="font-semibold underline">Kembali ke Otomatis</button>
+      </div>
+    </section>
+
+    <!-- Panel Hasil Utama -->
+    <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+      <!-- Highlight Utama -->
+      <div class="p-4 sm:p-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-wider text-slate-400">Dimensi Final Estimasi</p>
+          <p id="outDimensi" class="text-2xl font-bold tabular-nums mt-0.5">20,60 &times; 57,42 mm</p>
+        </div>
+        <div class="flex sm:flex-col sm:items-end justify-between border-t sm:border-t-0 border-slate-700 pt-2 sm:pt-0">
+          <p id="outTotal" class="text-lg font-bold text-blue-400 tabular-nums">144 pcs / sheet</p>
+          <p id="outKonfig" class="text-xs text-slate-300 tabular-nums">4 potong (&divide;6) &times; 6 potong</p>
+        </div>
+      </div>
+
+      <!-- Rincian Ringkas 2 Baris -->
+      <div class="divide-y divide-slate-100 text-sm">
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <span class="font-semibold">Sisi Panjang</span>
+            <span class="text-xs text-slate-400 ml-1">(497 mm)</span>
+            <p id="detailPanjang" class="text-xs text-slate-500 tabular-nums mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-3 tabular-nums">
+            <span id="finalPanjang" class="font-bold text-blue-700">20,60 mm</span>
+            <span id="diffPanjang" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">+0,60 mm</span>
+          </div>
+        </div>
+
+        <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+          <div>
+            <span class="font-semibold">Sisi Lebar</span>
+            <span class="text-xs text-slate-400 ml-1">(348 mm)</span>
+            <p id="detailLebar" class="text-xs text-slate-500 tabular-nums mt-0.5"></p>
+          </div>
+          <div class="flex items-center gap-3 tabular-nums">
+            <span id="finalLebar" class="font-bold text-blue-700">57,42 mm</span>
+            <span id="diffLebar" class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600">+0,42 mm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accordion 1: Skema Potong -->
+    <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group" open>
+      <summary class="px-4 py-3.5 text-sm font-semibold cursor-pointer flex items-center justify-between select-none">
+        <span>Skema Potong (497 &times; 348 mm)</span>
+        <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">&#9662;</span>
+      </summary>
+      <div class="px-4 pb-4">
+        <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex justify-center">
+          <svg id="sheetSvg" viewBox="0 0 560 400" class="w-full h-auto"></svg>
+        </div>
+      </div>
+    </details>
+
+    <!-- Accordion 2: Alternatif Terdekat -->
+    <details class="bg-white rounded-2xl border border-slate-200 shadow-sm group">
+      <summary class="px-4 py-3.5 text-sm font-semibold cursor-pointer flex items-center justify-between select-none">
+        <span>Alternatif Terdekat (Top 5)</span>
+        <span class="text-xs text-slate-400 group-open:rotate-180 transition-transform">&#9662;</span>
+      </summary>
+      <div class="px-4 pb-4 space-y-4">
+        <div>
+          <p class="text-xs font-semibold text-slate-500 mb-2">Sisi Panjang (497 mm)</p>
+          <div class="overflow-x-auto rounded-lg border border-slate-200">
+            <table class="w-full text-xs text-left tabular-nums">
+              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">Potong</th>
+                  <th class="px-3 py-2 text-right">Blok</th>
+                  <th class="px-3 py-2 text-right">Final</th>
+                  <th class="px-3 py-2 text-right">Selisih</th>
+                  <th class="px-3 py-2 text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="altPanjang" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <p class="text-xs font-semibold text-slate-500 mb-2">Sisi Lebar (348 mm)</p>
+          <div class="overflow-x-auto rounded-lg border border-slate-200">
+            <table class="w-full text-xs text-left tabular-nums">
+              <thead class="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th class="px-3 py-2">Potong</th>
+                  <th class="px-3 py-2 text-right">Blok</th>
+                  <th class="px-3 py-2 text-right">Final</th>
+                  <th class="px-3 py-2 text-right">Selisih</th>
+                  <th class="px-3 py-2 text-right"></th>
+                </tr>
+              </thead>
+              <tbody id="altLebar" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </details>
   </main>
 
   <script>
-    // ==========================================
-    // KONSTANTA MUTLAK MESIN HBS
-    // ==========================================
-    const SHEET_PANJANG = 497;
-    const SHEET_LEBAR = 348;
-    const CUTTER = 0.5;
-    const MIN_N = 1;
-    const MAX_N = 50;
+    const SHEET_P = 497, SHEET_L = 348, CUTTER = 0.5, MAX_N = 50;
+    let overrideP = null, overrideL = null;
 
-    // State override manual dari tab Alternatif Terdekat
-    let overridePanjang = null; // { n, m } | null
-    let overrideLebar = null;   // { n, m } | null
+    const fmt = (n) => Number.isFinite(n) ? n.toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0,00';
+    const fmtDiff = (d) => {
+      const r = Math.round(d * 100) / 100;
+      return `${r > 0 ? '+' : r < 0 ? '-' : '±'}${fmt(Math.abs(r))} mm`;
+    };
+    const parseNum = (s) => parseFloat((s || '').trim().replace(',', '.'));
 
-    // ==========================================
-    // HELPER FORMAT & PARSING DESIMAL 2 ANGKA
-    // ==========================================
-    function formatID(num) {
-      if (!Number.isFinite(num)) return '0,00';
-      return num.toLocaleString('id-ID', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+    function hitung(sheet, n, m = 1) {
+      const blok = (sheet - CUTTER * (n + 1)) / n;
+      return { sheet, n, m, blok, final: blok / m };
     }
 
-    function formatDiff(diff) {
-      const rounded = Math.round(diff * 100) / 100;
-      const sign = rounded > 0 ? '+' : (rounded < 0 ? '-' : '±');
-      return `${sign}${formatID(Math.abs(rounded))} mm`;
-    }
-
-    function sanitizeDecimalInput(raw) {
-      let cleaned = raw.replace(/[^0-9.,]/g, '');
-      const match = cleaned.match(/[.,]/);
-      if (match) {
-        const idx = match.index;
-        const sep = match[0];
-        const intPart = cleaned.slice(0, idx);
-        const decPart = cleaned.slice(idx + 1).replace(/[.,]/g, '').slice(0, 2);
-        cleaned = intPart + sep + decPart;
-      }
-      return cleaned;
-    }
-
-    function parseDecimalInput(str) {
-      if (!str || typeof str !== 'string') return NaN;
-      const normalized = str.trim().replace(',', '.');
-      if (normalized === '' || normalized === '.') return NaN;
-      return parseFloat(normalized);
-    }
-
-    // ==========================================
-    // RUMUS INTI PERHITUNGAN POTONGAN
-    // ==========================================
-    function hitungKonfigurasi(sheet, n, m = 1) {
-      const dimensiEfektif = sheet - (CUTTER * (n + 1));
-      const dimensiBlok = dimensiEfektif / n;
-      const dimensiFinal = dimensiBlok / m;
-      return { sheet, n, m, dimensiEfektif, dimensiBlok, dimensiFinal };
-    }
-
-    function cariTerbaik(sheet, target, m, maxN = MAX_N) {
+    function cariTerbaik(sheet, target, mList, maxN = MAX_N) {
       let best = null;
-      let minErr = Infinity;
-      for (let n = MIN_N; n <= maxN; n++) {
-        const res = hitungKonfigurasi(sheet, n, m);
-        if (res.dimensiFinal <= 0) continue;
-        const err = Math.abs(res.dimensiFinal - target);
-        if (err < minErr) {
-          minErr = err;
-          best = { ...res, target, diff: res.dimensiFinal - target, absErr: err };
+      for (let n = 1; n <= maxN; n++) {
+        for (const m of mList) {
+          const r = hitung(sheet, n, m);
+          if (r.final <= 0) continue;
+          const err = Math.abs(r.final - target);
+          if (!best || err < best.err) best = { ...r, diff: r.final - target, err };
         }
       }
       return best;
     }
 
-    function cariTerbaikAuto(sheet, target) {
-      let best = null;
-      let minErr = Infinity;
-      for (let n = MIN_N; n <= MAX_N; n++) {
+    function cariTop5(sheet, target) {
+      const list = [];
+      for (let n = 1; n <= MAX_N; n++) {
         for (let m = 1; m <= 10; m++) {
-          const res = hitungKonfigurasi(sheet, n, m);
-          if (res.dimensiFinal <= 0) continue;
-          const err = Math.abs(res.dimensiFinal - target);
-          if (err < minErr) {
-            minErr = err;
-            best = { ...res, target, diff: res.dimensiFinal - target, absErr: err };
-          }
+          const r = hitung(sheet, n, m);
+          if (r.final > 0) list.push({ ...r, diff: r.final - target, err: Math.abs(r.final - target) });
         }
       }
-      return best;
+      return list.sort((a, b) => a.err - b.err || a.m - b.m || a.n - b.n).slice(0, 5);
     }
 
-    function cariTop5Alternatif(sheet, target) {
-      const candidates = [];
-      for (let n = MIN_N; n <= MAX_N; n++) {
-        for (let m = 1; m <= 10; m++) {
-          const res = hitungKonfigurasi(sheet, n, m);
-          if (res.dimensiFinal <= 0) continue;
-          candidates.push({
-            ...res,
-            target,
-            diff: res.dimensiFinal - target,
-            absErr: Math.abs(res.dimensiFinal - target)
-          });
-        }
-      }
-      candidates.sort((a, b) => a.absErr - b.absErr || a.m - b.m || a.n - b.n);
-      return candidates.slice(0, 5);
-    }
-
-    // ==========================================
-    // KALIMAT RINGKASAN NATURAL
-    // ==========================================
-    function buatRingkasan(sisiLabel, res) {
-      const targetStr = formatID(res.target);
-      const sheetStr = res.sheet;
-      const blokStr = formatID(res.dimensiBlok);
-      const finalStr = formatID(res.dimensiFinal);
-
-      if (res.m > 1) {
-        return `Untuk mendapatkan ${sisiLabel} <strong class="text-[#0F172A]">${targetStr} mm</strong>, gunakan <strong class="text-[#0F172A]">${res.n} potongan</strong> dengan dimensi blok <strong class="text-[#0F172A]">${blokStr} mm</strong> (${sheetStr} mm dikurangi 0,5 mm di sisi kanan, kiri, dan antar potong, lalu dibagi ${res.n}), selanjutnya dibagi <strong class="text-[#0F172A]">${res.m} keping</strong> sehingga diperoleh dimensi final <strong class="text-[#1D4ED8]">${finalStr} mm</strong>.`;
-      }
-      return `Untuk mendapatkan ${sisiLabel} <strong class="text-[#0F172A]">${targetStr} mm</strong>, gunakan <strong class="text-[#0F172A]">${res.n} potongan</strong> dengan dimensi final <strong class="text-[#1D4ED8]">${finalStr} mm</strong> (${sheetStr} mm dikurangi 0,5 mm di sisi kanan, kiri, dan antar potong, lalu dibagi ${res.n}).`;
-    }
-
-    // ==========================================
-    // RENDER SKEMA POTONG (SVG BLUEPRINT)
-    // ==========================================
-    function renderSkemaSVG(resP, resL) {
-      const svg = document.getElementById('sheetSvg');
-      const padLeft = 52;
-      const padTop = 38;
-      const w = 497;
-      const h = 348;
-
+    function renderSVG(p, l) {
+      const px = 42, py = 28, w = 497, h = 348;
       let lines = '';
-
-      // Garis potong utama Panjang (vertikal solid)
-      const stepX = w / resP.n;
-      for (let i = 1; i < resP.n; i++) {
-        const x = padLeft + i * stepX;
-        lines += `<line x1="${x.toFixed(2)}" y1="${padTop}" x2="${x.toFixed(2)}" y2="${padTop + h}" stroke="#0F172A" stroke-width="1.4" />`;
+      for (let i = 1; i < p.n; i++) {
+        const x = px + (w / p.n) * i;
+        lines += `<line x1="${x}" y1="${py}" x2="${x}" y2="${py + h}" stroke="#0F172A" stroke-width="1.3"/>`;
       }
-      // Garis pembagi keping Panjang (putus-putus halus)
-      if (resP.m > 1) {
-        const subX = stepX / resP.m;
-        for (let i = 0; i < resP.n; i++) {
-          for (let j = 1; j < resP.m; j++) {
-            const x = padLeft + i * stepX + j * subX;
-            lines += `<line x1="${x.toFixed(2)}" y1="${padTop}" x2="${x.toFixed(2)}" y2="${padTop + h}" stroke="#1D4ED8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65" />`;
+      if (p.m > 1) {
+        for (let i = 0; i < p.n; i++)
+          for (let j = 1; j < p.m; j++) {
+            const x = px + (w / p.n) * i + (w / p.n / p.m) * j;
+            lines += `<line x1="${x}" y1="${py}" x2="${x}" y2="${py + h}" stroke="#2563EB" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>`;
           }
-        }
       }
-
-      // Garis potong utama Lebar (horizontal solid)
-      const stepY = h / resL.n;
-      for (let i = 1; i < resL.n; i++) {
-        const y = padTop + i * stepY;
-        lines += `<line x1="${padLeft}" y1="${y.toFixed(2)}" x2="${padLeft + w}" y2="${y.toFixed(2)}" stroke="#0F172A" stroke-width="1.4" />`;
+      for (let i = 1; i < l.n; i++) {
+        const y = py + (h / l.n) * i;
+        lines += `<line x1="${px}" y1="${y}" x2="${px + w}" y2="${y}" stroke="#0F172A" stroke-width="1.3"/>`;
       }
-      // Garis pembagi keping Lebar (putus-putus halus)
-      if (resL.m > 1) {
-        const subY = stepY / resL.m;
-        for (let i = 0; i < resL.n; i++) {
-          for (let j = 1; j < resL.m; j++) {
-            const y = padTop + i * stepY + j * subY;
-            lines += `<line x1="${padLeft}" y1="${y.toFixed(2)}" x2="${padLeft + w}" y2="${y.toFixed(2)}" stroke="#1D4ED8" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65" />`;
+      if (l.m > 1) {
+        for (let i = 0; i < l.n; i++)
+          for (let j = 1; j < l.m; j++) {
+            const y = py + (h / l.n) * i + (h / l.n / l.m) * j;
+            lines += `<line x1="${px}" y1="${y}" x2="${px + w}" y2="${y}" stroke="#2563EB" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>`;
           }
-        }
       }
-
-      const sampleW = (w / resP.n) / resP.m;
-      const sampleH = (h / resL.n) / resL.m;
-
-      svg.innerHTML = `
-        <!-- Dimensi Atas (Panjang 497 mm) -->
-        <line x1="${padLeft}" y1="22" x2="${padLeft + w}" y2="22" stroke="#94A3B8" stroke-width="1" />
-        <line x1="${padLeft}" y1="17" x2="${padLeft}" y2="27" stroke="#94A3B8" stroke-width="1" />
-        <line x1="${padLeft + w}" y1="17" x2="${padLeft + w}" y2="27" stroke="#94A3B8" stroke-width="1" />
-        <rect x="${padLeft + w / 2 - 125}" y="11" width="250" height="20" fill="#F8FAFC" />
-        <text x="${padLeft + w / 2}" y="25" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="600">
-          497 mm (${resP.n} blok @ ${formatID(resP.dimensiBlok)} mm${resP.m > 1 ? ' ÷ ' + resP.m : ''})
-        </text>
-
-        <!-- Dimensi Kiri (Lebar 348 mm) -->
-        <line x1="26" y1="${padTop}" x2="26" y2="${padTop + h}" stroke="#94A3B8" stroke-width="1" />
-        <line x1="21" y1="${padTop}" x2="31" y2="${padTop}" stroke="#94A3B8" stroke-width="1" />
-        <line x1="21" y1="${padTop + h}" x2="31" y2="${padTop + h}" stroke="#94A3B8" stroke-width="1" />
-        <text x="17" y="${padTop + h / 2}" text-anchor="middle" fill="#0F172A" font-size="11.5" font-weight="600" transform="rotate(-90 17 ${padTop + h / 2})">
-          348 mm (${resL.n} potong @ ${formatID(resL.dimensiBlok)} mm)
-        </text>
-
-        <!-- Area Sheet Wafer -->
-        <rect x="${padLeft}" y="${padTop}" width="${w}" height="${h}" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.8" />
-
-        <!-- Highlight 1 Keping Final (pojok kiri atas) -->
-        <rect x="${padLeft}" y="${padTop}" width="${sampleW.toFixed(2)}" height="${sampleH.toFixed(2)}" fill="#1D4ED8" fill-opacity="0.14" stroke="#1D4ED8" stroke-width="1.2" />
-
-        <!-- Garis Potong -->
+      document.getElementById('sheetSvg').innerHTML = `
+        <text x="${px + w / 2}" y="18" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">497 mm (${p.n} blok @ ${fmt(p.blok)} mm${p.m > 1 ? ' ÷ ' + p.m : ''})</text>
+        <text x="16" y="${py + h / 2}" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" transform="rotate(-90 16 ${py + h / 2})">348 mm (${l.n} potong)</text>
+        <rect x="${px}" y="${py}" width="${w}" height="${h}" fill="#FFF" stroke="#0F172A" stroke-width="1.5"/>
+        <rect x="${px}" y="${py}" width="${w / p.n / p.m}" height="${h / l.n / l.m}" fill="#2563EB" fill-opacity="0.18" stroke="#2563EB" stroke-width="1.2"/>
         ${lines}
-
-        <!-- Keterangan Bawah -->
-        <text x="${padLeft + w / 2}" y="${padTop + h + 20}" text-anchor="middle" fill="#64748B" font-size="11" font-weight="500">
-          1 Keping Final (area biru): ${formatID(resP.dimensiFinal)} mm &times; ${formatID(resL.dimensiFinal)} mm
-        </text>
       `;
     }
 
-    // ==========================================
-    // RENDER TABEL ALTERNATIF TERDEKAT
-    // ==========================================
-    function renderTabelAlternatif(tbodyId, sisi, list, activeRes) {
-      const tbody = document.getElementById(tbodyId);
-      tbody.innerHTML = list.map(item => {
-        const isActive = item.n === activeRes.n && item.m === activeRes.m;
+    function renderAlt(id, sisi, list, active) {
+      document.getElementById(id).innerHTML = list.map(i => {
+        const isAct = i.n === active.n && i.m === active.m;
         return `
-          <tr class="${isActive ? 'bg-blue-50/60' : 'hover:bg-[#F8FAFC]'} transition">
-            <td class="px-3 py-2 font-medium text-[#0F172A]">${item.n} potong</td>
-            <td class="px-3 py-2 text-slate-600">${item.m > 1 ? '&divide; ' + item.m : 'Langsung'}</td>
-            <td class="px-3 py-2 text-right text-slate-600">${formatID(item.dimensiBlok)} mm</td>
-            <td class="px-3 py-2 text-right font-semibold text-[#0F172A]">${formatID(item.dimensiFinal)} mm</td>
-            <td class="px-3 py-2 text-right font-medium text-slate-700">${formatDiff(item.diff)}</td>
+          <tr class="${isAct ? 'bg-blue-50/70' : ''}">
+            <td class="px-3 py-2 font-medium">${i.n}x ${i.m > 1 ? `(&divide;${i.m})` : ''}</td>
+            <td class="px-3 py-2 text-right text-slate-500">${fmt(i.blok)}</td>
+            <td class="px-3 py-2 text-right font-semibold">${fmt(i.final)}</td>
+            <td class="px-3 py-2 text-right text-slate-600">${fmtDiff(i.diff)}</td>
             <td class="px-3 py-2 text-right">
-              ${isActive
-                ? `<span class="text-[11px] font-semibold text-[#1D4ED8]">Aktif</span>`
-                : `<button type="button" onclick="terapkanAlternatif('${sisi}', ${item.n}, ${item.m})" class="px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-white hover:border-[#1D4ED8] hover:text-[#1D4ED8] text-[11px] font-semibold text-slate-700 transition">Terapkan</button>`
-              }
+              ${isAct ? '<span class="text-blue-700 font-semibold">Aktif</span>'
+                : `<button onclick="setOverride('${sisi}',${i.n},${i.m})" class="text-blue-700 hover:underline font-medium">Pilih</button>`}
             </td>
-          </tr>
-        `;
+          </tr>`;
       }).join('');
     }
 
-    // ==========================================
-    // KONTROL TAB & AKSI USER
-    // ==========================================
-    window.switchTab = function(tab) {
-      const isSkema = tab === 'skema';
-      document.getElementById('tabPanelSkema').classList.toggle('hidden', !isSkema);
-      document.getElementById('tabPanelAlternatif').classList.toggle('hidden', isSkema);
+    function update() {
+      const errBox = document.getElementById('errorBox');
+      const tP = parseNum(document.getElementById('targetPanjang').value);
+      const tL = parseNum(document.getElementById('targetLebar').value);
 
-      const btnSkema = document.getElementById('tabBtnSkema');
-      const btnAlt = document.getElementById('tabBtnAlternatif');
-
-      btnSkema.className = isSkema
-        ? 'py-3 text-xs sm:text-sm font-semibold border-b-2 border-[#1D4ED8] text-[#1D4ED8] transition'
-        : 'py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0F172A] transition';
-
-      btnAlt.className = !isSkema
-        ? 'py-3 text-xs sm:text-sm font-semibold border-b-2 border-[#1D4ED8] text-[#1D4ED8] transition'
-        : 'py-3 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-[#0F172A] transition';
-    };
-
-    window.terapkanAlternatif = function(sisi, n, m) {
-      if (sisi === 'panjang') {
-        overridePanjang = { n, m };
-      } else {
-        overrideLebar = { n, m };
-      }
-      hitungSemua();
-    };
-
-    window.clearOverrides = function() {
-      overridePanjang = null;
-      overrideLebar = null;
-      hitungSemua();
-    };
-
-    window.applyPreset = function(panjangStr, lebarStr, modePanjang) {
-      overridePanjang = null;
-      overrideLebar = null;
-      document.getElementById('targetPanjang').value = panjangStr;
-      document.getElementById('targetLebar').value = lebarStr;
-      document.getElementById('pembagiPanjang').value = modePanjang;
-      hitungSemua();
-    };
-
-    window.resetKeOtomatis = function() {
-      applyPreset('20,00', '57,00', '6');
-    };
-
-    // ==========================================
-    // FUNGSI UTAMA HITUNG & UPDATE UI
-    // ==========================================
-    function hitungSemua() {
-      const errorBox = document.getElementById('errorBox');
-      const targetP = parseDecimalInput(document.getElementById('targetPanjang').value);
-      const targetL = parseDecimalInput(document.getElementById('targetLebar').value);
-
-      if (!Number.isFinite(targetP) || targetP <= 0 || targetP >= SHEET_PANJANG) {
-        errorBox.textContent = `Target panjang harus di antara 0,01 mm dan ${formatID(SHEET_PANJANG - 1)} mm.`;
-        errorBox.classList.remove('hidden');
+      if (!tP || tP <= 0 || tP >= SHEET_P || !tL || tL <= 0 || tL >= SHEET_L) {
+        errBox.textContent = 'Masukkan target ukuran yang valid (di bawah ukuran sheet).';
+        errBox.classList.remove('hidden');
         return;
       }
-      if (!Number.isFinite(targetL) || targetL <= 0 || targetL >= SHEET_LEBAR) {
-        errorBox.textContent = `Target lebar harus di antara 0,01 mm dan ${formatID(SHEET_LEBAR - 1)} mm.`;
-        errorBox.classList.remove('hidden');
-        return;
-      }
-      errorBox.classList.add('hidden');
+      errBox.classList.add('hidden');
+      document.getElementById('manualBox').classList.toggle('hidden', !(overrideP || overrideL));
 
-      // Tampilkan status jika ada override manual
-      document.getElementById('manualStatusBox').classList.toggle('hidden', !(overridePanjang || overrideLebar));
-
-      // Hitung Sisi Panjang
       const modeP = document.getElementById('pembagiPanjang').value;
-      let resP;
-      if (overridePanjang) {
-        const cfg = hitungKonfigurasi(SHEET_PANJANG, overridePanjang.n, overridePanjang.m);
-        resP = { ...cfg, target: targetP, diff: cfg.dimensiFinal - targetP, absErr: Math.abs(cfg.dimensiFinal - targetP) };
-      } else if (modeP === 'auto') {
-        resP = cariTerbaikAuto(SHEET_PANJANG, targetP);
-      } else {
-        const mVal = parseInt(modeP, 10);
-        const maxN = mVal === 6 ? 25 : MAX_N;
-        resP = cariTerbaik(SHEET_PANJANG, targetP, mVal, maxN);
-      }
+      const p = overrideP
+        ? (() => { const r = hitung(SHEET_P, overrideP.n, overrideP.m); return { ...r, diff: r.final - tP }; })()
+        : modeP === 'auto'
+          ? cariTerbaik(SHEET_P, tP, [1,2,3,4,5,6,7,8,9,10])
+          : cariTerbaik(SHEET_P, tP, [+modeP], +modeP === 6 ? 25 : MAX_N);
 
-      // Hitung Sisi Lebar (default potong langsung M = 1)
-      let resL;
-      if (overrideLebar) {
-        const cfg = hitungKonfigurasi(SHEET_LEBAR, overrideLebar.n, overrideLebar.m);
-        resL = { ...cfg, target: targetL, diff: cfg.dimensiFinal - targetL, absErr: Math.abs(cfg.dimensiFinal - targetL) };
-      } else {
-        resL = cariTerbaik(SHEET_LEBAR, targetL, 1, MAX_N);
-      }
+      const l = overrideL
+        ? (() => { const r = hitung(SHEET_L, overrideL.n, overrideL.m); return { ...r, diff: r.final - tL }; })()
+        : cariTerbaik(SHEET_L, tL, [1]);
 
-      // Update Strip 3 Metrik Utama
-      const totalPcs = (resP.n * resP.m) * (resL.n * resL.m);
-      document.getElementById('kpiDimensi').innerHTML = `${formatID(resP.dimensiFinal)} &times; ${formatID(resL.dimensiFinal)} mm`;
-      document.getElementById('kpiKonfigurasi').innerHTML = `${resP.n} potong${resP.m > 1 ? ` (&divide;${resP.m})` : ''} &times; ${resL.n} potong${resL.m > 1 ? ` (&divide;${resL.m})` : ''}`;
-      document.getElementById('kpiTotalPcs').textContent = `${totalPcs.toLocaleString('id-ID')} pcs`;
+      document.getElementById('outDimensi').innerHTML = `${fmt(p.final)} &times; ${fmt(l.final)} mm`;
+      document.getElementById('outTotal').textContent = `${(p.n * p.m * l.n * l.m).toLocaleString('id-ID')} pcs / sheet`;
+      document.getElementById('outKonfig').innerHTML = `${p.n} potong${p.m > 1 ? ` (&divide;${p.m})` : ''} &times; ${l.n} potong${l.m > 1 ? ` (&divide;${l.m})` : ''}`;
 
-      // Update Detail Sisi Panjang
-      document.getElementById('valNPanjang').textContent = `${resP.n} potong`;
-      document.getElementById('valBlokPanjang').textContent = `${formatID(resP.dimensiBlok)} mm`;
-      document.getElementById('valMPanjang').innerHTML = resP.m > 1 ? `&divide; ${resP.m}` : 'Langsung';
-      document.getElementById('valFinalPanjang').textContent = `${formatID(resP.dimensiFinal)} mm`;
-      document.getElementById('valDiffPanjang').textContent = formatDiff(resP.diff);
-      document.getElementById('badgeSelisihP').textContent = `Selisih ${formatDiff(resP.diff)}`;
-      document.getElementById('textPanjang').innerHTML = buatRingkasan('panjang', resP);
+      document.getElementById('detailPanjang').innerHTML = `${p.n} potong &middot; Blok ${fmt(p.blok)} mm ${p.m > 1 ? `&middot; Dibagi ${p.m}` : ''}`;
+      document.getElementById('finalPanjang').textContent = `${fmt(p.final)} mm`;
+      document.getElementById('diffPanjang').textContent = fmtDiff(p.diff);
 
-      // Update Detail Sisi Lebar
-      document.getElementById('valNLebar').innerHTML = resL.m > 1 ? `${resL.n} potong (&divide;${resL.m})` : `${resL.n} potong`;
-      document.getElementById('valFinalLebar').textContent = `${formatID(resL.dimensiFinal)} mm`;
-      document.getElementById('valDiffLebar').textContent = formatDiff(resL.diff);
-      document.getElementById('badgeSelisihL').textContent = `Selisih ${formatDiff(resL.diff)}`;
-      document.getElementById('textLebar').innerHTML = buatRingkasan('lebar', resL);
+      document.getElementById('detailLebar').innerHTML = `${l.n} potong ${l.m > 1 ? `&middot; Blok ${fmt(l.blok)} mm &middot; Dibagi ${l.m}` : '&middot; Potong langsung'}`;
+      document.getElementById('finalLebar').textContent = `${fmt(l.final)} mm`;
+      document.getElementById('diffLebar').textContent = fmtDiff(l.diff);
 
-      // Update Skema SVG & Tabel Alternatif
-      renderSkemaSVG(resP, resL);
-      renderTabelAlternatif('tableAltPanjang', 'panjang', cariTop5Alternatif(SHEET_PANJANG, targetP), resP);
-      renderTabelAlternatif('tableAltLebar', 'lebar', cariTop5Alternatif(SHEET_LEBAR, targetL), resL);
+      renderSVG(p, l);
+      renderAlt('altPanjang', 'p', cariTop5(SHEET_P, tP), p);
+      renderAlt('altLebar', 'l', cariTop5(SHEET_L, tL), l);
     }
 
-    // ==========================================
-    // EVENT LISTENERS
-    // ==========================================
+    window.setOverride = (sisi, n, m) => { if (sisi === 'p') overrideP = { n, m }; else overrideL = { n, m }; update(); };
+    window.clearOverrides = () => { overrideP = overrideL = null; update(); };
+    window.applyPreset = (p, l, m) => {
+      overrideP = overrideL = null;
+      document.getElementById('targetPanjang').value = p;
+      document.getElementById('targetLebar').value = l;
+      document.getElementById('pembagiPanjang').value = m;
+      update();
+    };
+    window.resetDefault = () => applyPreset('20,00', '57,00', '6');
+
     ['targetPanjang', 'targetLebar'].forEach(id => {
-      const input = document.getElementById(id);
-
-      input.addEventListener('input', (e) => {
-        const sanitized = sanitizeDecimalInput(e.target.value);
-        if (sanitized !== e.target.value) {
-          e.target.value = sanitized;
-        }
-        if (id === 'targetPanjang') overridePanjang = null;
-        if (id === 'targetLebar') overrideLebar = null;
-        hitungSemua();
+      const el = document.getElementById(id);
+      el.addEventListener('input', () => {
+        el.value = el.value.replace(/[^0-9.,]/g, '');
+        if (id === 'targetPanjang') overrideP = null; else overrideL = null;
+        update();
       });
-
-      input.addEventListener('blur', (e) => {
-        const val = parseDecimalInput(e.target.value);
-        if (Number.isFinite(val) && val > 0) {
-          e.target.value = formatID(val);
-        }
-      });
+      el.addEventListener('blur', () => { const v = parseNum(el.value); if (v > 0) el.value = fmt(v); });
     });
+    document.getElementById('pembagiPanjang').addEventListener('change', () => { overrideP = null; update(); });
 
-    document.getElementById('pembagiPanjang').addEventListener('change', () => {
-      overridePanjang = null;
-      hitungSemua();
-    });
-
-    // Jalankan perhitungan awal
-    hitungSemua();
+    update();
   </script>
 </body>
 </html>
