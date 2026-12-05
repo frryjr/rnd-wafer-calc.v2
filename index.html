@@ -10,14 +10,14 @@
   <style>
     body { font-family: 'Inter', sans-serif; }
 
-    /* Dot Pattern + Cahaya Abu-abu */
+    /* Diamond / Wajik Tipis + Cahaya Abu-abu */
     .bg-custom {
       background-color: #ffffff;
       background-image:
-        radial-gradient(#d4d4d4 1px, transparent 1px),
+        repeating-linear-gradient(45deg, rgba(229, 229, 229, 0.45) 0 1px, transparent 1px 28px),
+        repeating-linear-gradient(-45deg, rgba(229, 229, 229, 0.45) 0 1px, transparent 1px 28px),
         radial-gradient(ellipse 80% 50% at 50% -10%, rgba(163, 163, 163, 0.22), transparent 70%);
-      background-size: 24px 24px, 100% 100%;
-      background-repeat: repeat, no-repeat;
+      background-size: 100% 100%, 100% 100%, 100% 100%;
     }
   </style>
 </head>
