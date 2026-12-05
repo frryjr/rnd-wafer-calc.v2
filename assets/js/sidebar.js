@@ -77,20 +77,16 @@ function renderSidebar() {
       </button>
     </div>
 
-    <!-- Tombol Melayang untuk Buka Sidebar (Desktop saat di-hide) -->
-    <button id="desktopShowBtn" title="Tampilkan Sidebar"
-      class="hidden fixed top-4 left-4 z-40 items-center gap-2 px-3 py-2 rounded-full bg-white border border-neutral-200 shadow-sm text-xs font-medium text-neutral-800 hover:border-neutral-950 hover:text-neutral-950 transition-all">
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-        <rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M9 4v16"/>
-      </svg>
-      <span>Menu</span>
-    </button>
+    <!-- Sensor Hover Pinggir Kiri (Desktop) -->
+    <div id="sidebarHoverZone" class="hidden lg:flex fixed inset-y-0 left-0 w-5 z-40 items-center justify-start pl-1 group cursor-pointer">
+      <div class="w-1 h-14 rounded-full bg-neutral-300/80 group-hover:bg-neutral-950 group-hover:h-20 transition-all duration-200"></div>
+    </div>
 
     <!-- Overlay Mobile -->
     <div id="sidebarOverlay" class="fixed inset-0 bg-neutral-950/30 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
 
-    <!-- Sidebar -->
-    <aside id="sidebarDrawer" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-neutral-200 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <!-- Sidebar (Default tersembunyi, muncul saat hover di desktop / klik di mobile) -->
+    <aside id="sidebarDrawer" class="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-neutral-200 flex flex-col transform -translate-x-full transition-all duration-250 ease-out shadow-none">
       <div class="px-5 py-4 border-b border-neutral-100 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-7 h-7 rounded-lg bg-neutral-950 text-white text-xs font-bold flex items-center justify-center">R</div>
@@ -99,14 +95,6 @@ function renderSidebar() {
             <p class="text-[11px] text-neutral-400">R&amp;D Calculator Suite</p>
           </div>
         </div>
-        <!-- Tombol Hide (Desktop) -->
-        <button id="desktopHideBtn" title="Sembunyikan Sidebar"
-          class="hidden lg:flex w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-400 hover:text-neutral-950 items-center justify-center transition">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M9 4v16M15 10l-2 2 2 2"/>
-          </svg>
-        </button>
-        <!-- Tombol Close (Mobile) -->
         <button id="menuCloseBtn" class="lg:hidden w-7 h-7 rounded-full hover:bg-neutral-100 text-neutral-500 hover:text-neutral-950 flex items-center justify-center text-base transition">&times;</button>
       </div>
 
@@ -141,52 +129,60 @@ function renderSidebar() {
     </aside>
   `;
 
-  // Drawer mobile
+  // Hapus padding kiri bawaan di halaman utama supaya konten otomatis ke tengah
+  const mainWrapper = container.nextElementSibling;
+  if (mainWrapper) {
+    mainWrapper.classList.remove('lg:pl-64');
+  }
+
   const drawer = document.getElementById('sidebarDrawer');
   const overlay = document.getElementById('sidebarOverlay');
-  const toggleDrawer = (open) => {
+  const hoverZone = document.getElementById('sidebarHoverZone');
+  const searchInput = document.getElementById('sidebarSearch');
+
+  // --- Mode Mobile (Klik Tombol Menu) ---
+  const toggleMobileDrawer = (open) => {
     drawer.classList.toggle('-translate-x-full', !open);
     overlay.classList.toggle('hidden', !open);
   };
 
-  document.getElementById('menuToggleBtn')?.addEventListener('click', () => toggleDrawer(true));
-  document.getElementById('menuCloseBtn')?.addEventListener('click', () => toggleDrawer(false));
-  overlay?.addEventListener('click', () => toggleDrawer(false));
+  document.getElementById('menuToggleBtn')?.addEventListener('click', () => toggleMobileDrawer(true));
+  document.getElementById('menuCloseBtn')?.addEventListener('click', () => toggleMobileDrawer(false));
+  overlay?.addEventListener('click', () => toggleMobileDrawer(false));
 
-  // Hide / Show Sidebar Desktop (otomatis geser konten tanpa edit HTML)
-  const mainWrapper = container.nextElementSibling;
-  const desktopShowBtn = document.getElementById('desktopShowBtn');
-  const desktopHideBtn = document.getElementById('desktopHideBtn');
+  // --- Mode Desktop (Auto-Show saat Hover Kiri & Auto-Hide saat Keluar) ---
+  let hideTimer = null;
 
-  if (mainWrapper) {
-    mainWrapper.classList.add('transition-[padding]', 'duration-200');
-  }
-
-  const setDesktopHidden = (hidden) => {
-    drawer.classList.toggle('lg:-translate-x-full', hidden);
-    drawer.classList.toggle('lg:translate-x-0', !hidden);
-
-    if (mainWrapper) {
-      mainWrapper.classList.toggle('lg:pl-64', !hidden);
-    }
-
-    if (desktopShowBtn) {
-      desktopShowBtn.classList.toggle('lg:flex', hidden);
-    }
-
-    localStorage.setItem('sidebarHidden', hidden ? 'true' : 'false');
+  const showDesktopSidebar = () => {
+    if (window.innerWidth < 1024) return;
+    clearTimeout(hideTimer);
+    drawer.classList.remove('-translate-x-full', 'shadow-none');
+    drawer.classList.add('translate-x-0', 'shadow-2xl');
   };
 
-  // Terapkan status terakhir saat halaman dibuka
-  if (localStorage.getItem('sidebarHidden') === 'true') {
-    setDesktopHidden(true);
-  }
+  const scheduleHideDesktopSidebar = () => {
+    if (window.innerWidth < 1024) return;
+    // Jangan tutup kalau user masih fokus ngetik di search
+    if (document.activeElement === searchInput) return;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => {
+      drawer.classList.add('-translate-x-full', 'shadow-none');
+      drawer.classList.remove('translate-x-0', 'shadow-2xl');
+    }, 250);
+  };
 
-  desktopHideBtn?.addEventListener('click', () => setDesktopHidden(true));
-  desktopShowBtn?.addEventListener('click', () => setDesktopHidden(false));
+  hoverZone?.addEventListener('mouseenter', showDesktopSidebar);
+  drawer?.addEventListener('mouseenter', showDesktopSidebar);
+  drawer?.addEventListener('mouseleave', scheduleHideDesktopSidebar);
+
+  // Tutup otomatis kalau selesai ngetik di search dan kursor sudah di luar sidebar
+  searchInput?.addEventListener('blur', () => {
+    if (!drawer.matches(':hover')) {
+      scheduleHideDesktopSidebar();
+    }
+  });
 
   // Live filter modul
-  const searchInput = document.getElementById('sidebarSearch');
   searchInput?.addEventListener('input', (e) => {
     const q = e.target.value.trim().toLowerCase();
     document.querySelectorAll('.menu-nav-item').forEach((el) => {
