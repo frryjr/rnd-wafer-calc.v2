@@ -77,6 +77,15 @@ function renderSidebar() {
       </button>
     </div>
 
+    <!-- Tombol Melayang untuk Buka Sidebar (Desktop saat di-hide) -->
+    <button id="desktopShowBtn" title="Tampilkan Sidebar"
+      class="hidden fixed top-4 left-4 z-40 items-center gap-2 px-3 py-2 rounded-full bg-white border border-neutral-200 shadow-sm text-xs font-medium text-neutral-800 hover:border-neutral-950 hover:text-neutral-950 transition-all">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M9 4v16"/>
+      </svg>
+      <span>Menu</span>
+    </button>
+
     <!-- Overlay Mobile -->
     <div id="sidebarOverlay" class="fixed inset-0 bg-neutral-950/30 backdrop-blur-[2px] z-40 hidden lg:hidden"></div>
 
@@ -90,6 +99,14 @@ function renderSidebar() {
             <p class="text-[11px] text-neutral-400">R&amp;D Calculator Suite</p>
           </div>
         </div>
+        <!-- Tombol Hide (Desktop) -->
+        <button id="desktopHideBtn" title="Sembunyikan Sidebar"
+          class="hidden lg:flex w-7 h-7 rounded-lg hover:bg-neutral-100 text-neutral-400 hover:text-neutral-950 items-center justify-center transition">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M9 4v16M15 10l-2 2 2 2"/>
+          </svg>
+        </button>
+        <!-- Tombol Close (Mobile) -->
         <button id="menuCloseBtn" class="lg:hidden w-7 h-7 rounded-full hover:bg-neutral-100 text-neutral-500 hover:text-neutral-950 flex items-center justify-center text-base transition">&times;</button>
       </div>
 
@@ -135,6 +152,38 @@ function renderSidebar() {
   document.getElementById('menuToggleBtn')?.addEventListener('click', () => toggleDrawer(true));
   document.getElementById('menuCloseBtn')?.addEventListener('click', () => toggleDrawer(false));
   overlay?.addEventListener('click', () => toggleDrawer(false));
+
+  // Hide / Show Sidebar Desktop (otomatis geser konten tanpa edit HTML)
+  const mainWrapper = container.nextElementSibling;
+  const desktopShowBtn = document.getElementById('desktopShowBtn');
+  const desktopHideBtn = document.getElementById('desktopHideBtn');
+
+  if (mainWrapper) {
+    mainWrapper.classList.add('transition-[padding]', 'duration-200');
+  }
+
+  const setDesktopHidden = (hidden) => {
+    drawer.classList.toggle('lg:-translate-x-full', hidden);
+    drawer.classList.toggle('lg:translate-x-0', !hidden);
+
+    if (mainWrapper) {
+      mainWrapper.classList.toggle('lg:pl-64', !hidden);
+    }
+
+    if (desktopShowBtn) {
+      desktopShowBtn.classList.toggle('lg:flex', hidden);
+    }
+
+    localStorage.setItem('sidebarHidden', hidden ? 'true' : 'false');
+  };
+
+  // Terapkan status terakhir saat halaman dibuka
+  if (localStorage.getItem('sidebarHidden') === 'true') {
+    setDesktopHidden(true);
+  }
+
+  desktopHideBtn?.addEventListener('click', () => setDesktopHidden(true));
+  desktopShowBtn?.addEventListener('click', () => setDesktopHidden(false));
 
   // Live filter modul
   const searchInput = document.getElementById('sidebarSearch');
