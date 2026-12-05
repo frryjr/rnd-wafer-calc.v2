@@ -8,33 +8,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased min-h-screen">
+<body class="bg-[#FAFAFA] text-neutral-950 antialiased min-h-screen">
 
   <div id="sidebar-container" data-active="home"></div>
 
   <div class="lg:pl-64">
-    <main class="max-w-4xl mx-auto py-8 px-4 sm:px-6 space-y-6">
-      <header>
-        <h1 class="text-xl font-bold tracking-tight">Dashboard Kalkulator</h1>
-        <p class="text-sm text-slate-500 mt-1">Pilih modul kalkulator yang ingin digunakan dari daftar di bawah atau melalui sidebar.</p>
+    <main class="max-w-4xl mx-auto py-10 px-4 sm:px-8 space-y-8 animate-fade-up">
+      <header class="space-y-1.5">
+        <p class="text-[11px] font-semibold uppercase tracking-widest text-neutral-400">Workspace</p>
+        <h1 class="text-2xl font-bold tracking-tight text-neutral-950">Dashboard Kalkulator</h1>
+        <p class="text-sm text-neutral-500">Pilih modul kalkulator yang ingin digunakan dari daftar di bawah atau melalui sidebar.</p>
       </header>
 
       <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Menu 1 (Aktif) -->
-        <a href="pages/menu-1.html" class="block bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-600 hover:shadow transition">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">Menu 1</span>
-            <span class="text-xs text-emerald-600 font-medium">Aktif</span>
+        <a href="pages/menu-1.html"
+          class="group block bg-white rounded-2xl border border-neutral-200 p-5 hover:border-neutral-950 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-200">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-[11px] font-semibold text-neutral-950 bg-neutral-100 px-2.5 py-1 rounded-full">Menu 1</span>
+            <span class="inline-flex items-center gap-1.5 text-[11px] text-neutral-600 font-medium">
+              <span class="w-1.5 h-1.5 rounded-full bg-neutral-950"></span>
+              Aktif
+            </span>
           </div>
-          <h2 class="font-bold text-slate-900">Kalkulator Wafer HBS</h2>
-          <p class="text-xs text-slate-500 mt-1">Simulasi potong sheet 497 &times; 348 mm dan estimasi dimensi final.</p>
+          <h2 class="font-semibold text-base text-neutral-950 tracking-tight flex items-center justify-between">
+            <span>Kalkulator Wafer HBS</span>
+            <span class="text-neutral-400 group-hover:text-neutral-950 group-hover:translate-x-0.5 transition-all">&rarr;</span>
+          </h2>
+          <p class="text-xs text-neutral-500 mt-1.5 leading-relaxed">Simulasi potong sheet 497 &times; 348 mm dan estimasi dimensi final.</p>
         </a>
 
         <!-- Placeholder Menu 2 - 9 -->
-        <div class="bg-white/60 rounded-2xl border border-dashed border-slate-300 p-5">
-          <span class="text-xs font-medium text-slate-400">Menu 2 – 9</span>
-          <h2 class="font-semibold text-slate-500 mt-2">Slot Siap Ditambahkan</h2>
-          <p class="text-xs text-slate-400 mt-1">Duplikat <code>menu-1.html</code> dan <code>calc-menu-1.js</code> saat rumus Excel berikutnya siap.</p>
+        <div class="bg-neutral-50/70 rounded-2xl border border-dashed border-neutral-300 p-5 flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-medium text-neutral-400">Menu 2 &ndash; 9</span>
+            <h2 class="font-semibold text-sm text-neutral-500 mt-3">Slot Siap Ditambahkan</h2>
+            <p class="text-xs text-neutral-400 mt-1 leading-relaxed">Duplikat <code class="px-1 py-0.5 rounded bg-neutral-200/70 text-neutral-600">menu-1.html</code> dan <code class="px-1 py-0.5 rounded bg-neutral-200/70 text-neutral-600">calc-menu-1.js</code> saat rumus berikutnya siap.</p>
+          </div>
         </div>
       </section>
     </main>
