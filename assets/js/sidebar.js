@@ -70,7 +70,7 @@ function renderSidebar() {
     <div class="lg:hidden sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-neutral-200 px-4 py-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="w-6 h-6 rounded-lg bg-neutral-950 text-white text-xs font-bold flex items-center justify-center">R</span>
-        <span class="font-semibold text-sm tracking-tight text-neutral-950">Dashboard Kerja</span>
+        <span class="font-semibold text-sm tracking-tight text-neutral-950">Workspace RnD</span>
       </div>
       <button id="menuToggleBtn" class="px-3 py-1.5 rounded-full border border-neutral-200 bg-white text-xs font-medium text-neutral-800 hover:bg-neutral-100 active:scale-95 transition">
         Menu
@@ -91,7 +91,7 @@ function renderSidebar() {
         <div class="flex items-center gap-2.5">
           <div class="w-7 h-7 rounded-lg bg-neutral-950 text-white text-xs font-bold flex items-center justify-center">R</div>
           <div>
-            <p class="text-sm font-semibold tracking-tight text-neutral-950 leading-tight">Dashboard Kerja</p>
+            <p class="text-sm font-semibold tracking-tight text-neutral-950 leading-tight">Workspace RnD</p>
             <p class="text-[11px] text-neutral-400">R&amp;D Calculator Suite</p>
           </div>
         </div>
