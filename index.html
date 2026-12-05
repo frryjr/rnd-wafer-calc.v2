@@ -9,74 +9,59 @@
   <link rel="stylesheet" href="assets/css/style.css" />
   <style>
     body { font-family: 'Inter', sans-serif; }
+
+    /* Grid Kotak Tipis + Cahaya Abu-abu */
+    .bg-custom {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(229, 229, 229, 0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(229, 229, 229, 0.6) 1px, transparent 1px),
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(163, 163, 163, 0.25), transparent 70%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+      background-repeat: repeat, repeat, no-repeat;
+    }
   </style>
 </head>
-<body class="bg-white text-neutral-950 antialiased min-h-screen flex flex-col">
+<body class="bg-custom text-neutral-950 antialiased min-h-screen flex flex-col">
 
-  <!-- Sidebar tetap dipanggil otomatis dari sidebar.js -->
+  <!-- Sidebar otomatis dari sidebar.js -->
   <div id="sidebar-container" data-active="home"></div>
 
-  <!-- Catatan: Jika sidebar.js kamu BUKAN mode auto-hide (selalu muncul), tambahkan class "lg:pl-64" di div bawah ini -->
   <div class="flex-1 flex flex-col justify-between">
     
-    <!-- HERO SECTION (Gaya Mobbin) -->
-    <main class="max-w-3xl mx-auto w-full px-5 pt-20 pb-14 sm:pt-28 sm:pb-16 text-center animate-fade-up">
-      
-      <!-- Judul Besar + Ikon Inline -->
-      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.12]">
-        Simulasi
-        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-neutral-900 text-white align-middle mx-1 shadow-sm -translate-y-1">
-          <!-- Ikon Grid/Wafer -->
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
-            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
-            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
-          </svg>
-        </span>
-        gramasi
-        <br />
-        dan dimensi
-        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-sky-100 text-sky-600 align-middle mx-1 shadow-sm -translate-y-1">
-          <!-- Ikon Ruler/Potong -->
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6m0 0l4 4m-4-4l8-8m0 0h-5m5 0v5" />
-          </svg>
-        </span>
-        wafer
-        <br />
-        lebih cepat
-        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-lime-200 text-lime-900 align-middle mx-1 shadow-sm -translate-y-1">
-          <!-- Ikon Presisi/Check -->
-          <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </span>
-        di sini.
-      </h1>
-
-      <!-- Subjudul -->
-      <p class="mt-6 text-sm sm:text-base text-neutral-500 max-w-md mx-auto leading-relaxed">
-        Workspace kalkulator R&amp;D untuk simulasi potong sheet, estimasi dimensi final, dan perhitungan target gramasi.
+    <!-- HERO SECTION -->
+    <main class="max-w-3xl mx-auto w-full px-5 pt-24 pb-14 sm:pt-32 sm:pb-16 text-center animate-fade-up">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-4">
+        R&amp;D Workspace
       </p>
 
-      <!-- Tombol Pill (CTA) -->
+      <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-950 leading-[1.1]">
+        Simulasi gramasi<br />
+        dan dimensi wafer<br />
+        lebih cepat di sini.
+      </h1>
+
+      <p class="mt-6 text-sm sm:text-base text-neutral-500 max-w-md mx-auto leading-relaxed">
+        Kumpulan kalkulator untuk simulasi potong sheet, estimasi dimensi final, dan perhitungan target gramasi.
+      </p>
+
+      <!-- Tombol Aksi -->
       <div class="mt-8 flex items-center justify-center gap-3 flex-wrap">
         <a href="pages/menu-1.html"
           class="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-neutral-950 text-white text-sm font-medium hover:bg-neutral-800 transition-all shadow-sm hover:-translate-y-0.5">
           Buka Wafer HBS
         </a>
         <a href="#daftar-modul"
-          class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-neutral-100 text-neutral-900 text-sm font-medium hover:bg-neutral-200 transition-all">
+          class="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-white border border-neutral-200 text-neutral-900 text-sm font-medium hover:border-neutral-400 transition-all">
           <span>Semua modul</span>
           <span aria-hidden="true">&darr;</span>
         </a>
       </div>
     </main>
 
-    <!-- DERETAN MODUL 1 - 9 (Kecil & Ringkas di Bawah) -->
+    <!-- DERETAN MODUL 1 - 9 -->
     <section id="daftar-modul" class="max-w-3xl mx-auto w-full px-5 pb-16">
-      <div class="border-t border-neutral-100 pt-8">
+      <div class="bg-white/80 backdrop-blur-sm border border-neutral-200/80 rounded-2xl p-5 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
         <div class="flex items-center justify-between mb-4">
           <p class="text-[11px] font-semibold uppercase tracking-widest text-neutral-400">Modul Kalkulator</p>
           <span class="text-[11px] text-neutral-400">1 dari 9 aktif</span>
@@ -94,42 +79,35 @@
           </a>
 
           <!-- Modul 2 - 9 (Slot Ringkas) -->
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">2. Menu 2</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">3. Menu 3</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">4. Menu 4</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">5. Menu 5</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">6. Menu 6</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">7. Menu 7</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">8. Menu 8</span>
             <span class="text-[10px]">Segera</span>
           </div>
-
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/60 text-neutral-400">
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl border border-dashed border-neutral-200 bg-neutral-50/70 text-neutral-400">
             <span class="text-xs font-medium truncate">9. Menu 9</span>
             <span class="text-[10px]">Segera</span>
           </div>
